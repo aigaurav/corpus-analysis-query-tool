@@ -1,0 +1,8 @@
+build/
+build-*/
+data/index.cqi
+data/index.cqi.tmp
+.env
+.DS_Store
+.cache/
+compile_commands.json

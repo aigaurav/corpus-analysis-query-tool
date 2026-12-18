@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>corpusq - corpus analysis &amp; querying</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <h1>corpusq</h1>
+      <p id="corpus-summary" class="muted">Loading corpus…</p>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button role="tab" id="tab-ask" aria-controls="view-ask" aria-selected="true" data-view="ask">Ask</button>
+      <button role="tab" id="tab-search" aria-controls="view-search" aria-selected="false" data-view="search">Search</button>
+      <button role="tab" id="tab-explore" aria-controls="view-explore" aria-selected="false" data-view="explore">Explore</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ------------------------------------------------------------ Ask -->
+    <section id="view-ask" class="view" role="tabpanel" aria-labelledby="tab-ask">
+      <form id="ask-form" class="query-row" autocomplete="off">
+        <div class="input-wrap">
+          <input id="ask-input" type="text" placeholder="Ask the corpus a question, e.g. What does Gandhi mean by swaraj?"
+                 aria-label="Question" maxlength="1000">
+          <ul class="completions" id="ask-completions" hidden></ul>
+        </div>
+        <button type="submit" class="primary" id="ask-button">Ask</button>
+      </form>
+
+      <div class="controls">
+        <label class="control grow">
+          <span>Token budget for the prompt <strong id="budget-value">2,000</strong></span>
+          <input id="budget" type="range" min="0" max="11" step="1" value="5" aria-label="Token budget">
+        </label>
+        <label class="control">
+          <span>Packing</span>
+          <select id="strategy">
+            <option value="rank">By rank</option>
+            <option value="density">By relevance per token</option>
+          </select>
+        </label>
+        <label class="control">
+          <span>Ranking</span>
+          <select id="ask-ranking">
+            <option value="bm25">BM25</option>
+            <option value="tfidf">TF-IDF</option>
+          </select>
+        </label>
+        <label class="control">
+          <span>Answer with</span>
+          <select id="provider"></select>
+        </label>
+      </div>
+
+      <div id="ask-examples" class="examples"></div>
+      <div id="ask-notes" class="notes"></div>
+
+      <div id="ask-output" hidden>
+        <article class="card answer" id="answer-card" aria-live="polite">
+          <header>
+            <h2>Answer</h2>
+            <span id="answer-meta" class="muted small"></span>
+          </header>
+          <div id="answer-body"></div>
+        </article>
+
+        <section class="card">
+          <header>
+            <h2>What the model was given</h2>
+            <span id="budget-summary" class="muted small"></span>
+          </header>
+          <div class="viz-root">
+            <div id="budget-bar" class="segbar" role="img"></div>
+            <ul id="budget-legend" class="legend"></ul>
+          </div>
+          <p id="packing-summary" class="muted small"></p>
+          <ol id="passages" class="passages"></ol>
+          <details class="prompt">
+            <summary>Show the exact prompt</summary>
+            <h3>System</h3>
+            <pre id="prompt-system"></pre>
+            <h3>User</h3>
+            <pre id="prompt-user"></pre>
+          </details>
+        </section>
+      </div>
+    </section>
+
+    <!-- --------------------------------------------------------- Search -->
+    <section id="view-search" class="view" role="tabpanel" aria-labelledby="tab-search" hidden>
+      <form id="search-form" class="query-row" autocomplete="off">
+        <div class="input-wrap">
+          <input id="search-input" type="text" placeholder='Search, e.g. soul force   +khadi spinning   "passive resistance" -railway'
+                 aria-label="Search query" maxlength="1000">
+          <ul class="completions" id="search-completions" hidden></ul>
+        </div>
+        <select id="search-ranking" aria-label="Ranking">
+          <option value="bm25">BM25</option>
+          <option value="tfidf">TF-IDF</option>
+        </select>
+        <select id="search-document" aria-label="Document"></select>
+        <button type="submit" class="primary">Search</button>
+      </form>
+      <p class="muted small hint">
+        Words are ranked by IDF-weighted relevance. <code>+word</code> is required, <code>-word</code> is excluded,
+        <code>"quoted words"</code> must be adjacent.
+      </p>
+      <div id="search-notes" class="notes"></div>
+      <div id="search-terms" class="chips"></div>
+      <p id="search-stats" class="muted small"></p>
+      <ol id="results" class="results"></ol>
+    </section>
+
+    <!-- -------------------------------------------------------- Explore -->
+    <section id="view-explore" class="view" role="tabpanel" aria-labelledby="tab-explore" hidden>
+      <div id="tiles" class="tiles"></div>
+
+      <div class="grid2">
+        <section class="card viz-root">
+          <header><h2>Most frequent terms</h2><span class="muted small">occurrences in the corpus</span></header>
+          <div id="top-terms" class="bars"></div>
+        </section>
+
+        <section class="card viz-root">
+          <header><h2>Word frequency against rank</h2><span id="zipf-caption" class="muted small"></span></header>
+          <div id="zipf" class="chart"></div>
+          <ul class="legend">
+            <li><span class="key dot s1"></span>corpus terms</li>
+            <li><span class="key line s2"></span>Zipf fit</li>
+          </ul>
+          <details>
+            <summary class="small">Table view</summary>
+            <table class="data" id="zipf-table"></table>
+          </details>
+        </section>
+      </div>
+
+      <section class="card">
+        <header><h2>Documents</h2><span class="muted small">with the words that set each one apart</span></header>
+        <div id="documents" class="documents"></div>
+      </section>
+
+      <section class="card viz-root">
+        <header><h2>Look up a word</h2><span class="muted small">frequency, inflections, neighbours, concordance</span></header>
+        <form id="term-form" class="query-row" autocomplete="off">
+          <div class="input-wrap">
+            <input id="term-input" type="text" placeholder="e.g. swaraj" aria-label="Word" maxlength="60">
+            <ul class="completions" id="term-completions" hidden></ul>
+          </div>
+          <button type="submit" class="primary">Look up</button>
+        </form>
+        <div id="term-report"></div>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="reader">
+    <header>
+      <h2 id="reader-title"></h2>
+      <button id="reader-close" aria-label="Close">×</button>
+    </header>
+    <div id="reader-body"></div>
+  </dialog>
+
+  <div id="tooltip" class="tooltip" hidden></div>
+  <footer class="foot muted small">
+    <span id="footer-engine"></span>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

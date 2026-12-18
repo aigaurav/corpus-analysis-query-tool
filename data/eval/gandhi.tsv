@@ -1,0 +1,34 @@
+# Known-item retrieval benchmark for the Gandhi corpus.
+# Format: question<TAB>answer snippet[<TAB>answer snippet...]
+# A paragraph counts as relevant when it contains any snippet (case-insensitive).
+# Questions are phrased the way a reader would ask them, not copied from the text.
+Why does the Editor say railways cannot help good men?	good travels at a snail's pace
+Is there any historical evidence for the success of soul-force?	historical evidence as to the success of what you have called soul-force
+What are the two kinds of force described in Indian Home Rule?	love-force, soul-force
+Why does Gandhi say tea and coffee are unhealthy?	there is a kind of poison in all of them
+Why has fresh air become costly in modern cities?	modern civilisation, however, has rendered even fresh air somewhat costly
+How many bones are there in the human body?	238 bones in the human body
+Is wine harmless when used as medicine?	even european doctors have begun to give up this view
+What keeps the blood pure?	the chief agency for keeping the blood pure is the air
+How fast does a normal adult pulse beat?	beats some 75 times a minute
+Why is the spinning wheel a national necessity?	the spinning wheel is a national necessity
+What happens to third class passengers on Indian railways?	third class passengers have their sense of decency and cleanliness blunted
+Did Gandhi accept responsibility for Chauri Chaura?	it is impossible for me to dissociate myself from the diabolical crimes of chauri chaura
+What did Gandhi say about the blood of the innocents at Jallianwala?	better for me a beggar's bowl than the richest possession
+What atrocities did the Moplah rebels commit?	atrocities committed by the moplahs on the hindus are unfortunately too true
+Is untouchability part of Hinduism?	untouchability is no part of hinduism
+What was planned at Bardoli?	mass civil disobedience at bardoli
+Why did many good lawyers refuse to give up their practice?	out of sheer self-respect, many really good lawyers have declined
+How did Gandhi respond to Tagore, the Great Sentinel?	gandhi thanks the "great sentinel"
+What did Lord Ronaldshay say about Indian Home Rule and the Bengalis?	the bengalis would have none of it
+What does Gandhi mean by gaining the redress of the Khilafat and Punjab wrongs?	to gain the redress of the khilafat wrong, the punjab wrong
+Why should a follower of ahimsa not kill to save another being?	in order to save one being, he may not kill another
+How does Gandhi think the body throws off accumulated filth?	by fasting, for instance, so that the filth may not accumulate
+Why does Gandhi call the administrative machinery fragile under non-cooperation?	the slightest withdrawal of assistance must put such machinery out of gear
+Why is impure air worse than dirty water?	the air we breathe is, as a rule, far more impure than the water we drink
+What did Tolstoy say about mankind and hypnotism?	mankind often laboured under hypnotism
+What is the simple drink Gandhi recommends instead of coffee?	much cheaper and healthier than coffee
+What do patent medicines like fruit salts actually cost to make?	cost to their manufacturers only from a quarter of an anna
+What does Gandhi say about rain water?	rain water is, of course, the purest
+How do the pupils at the school Rolland describes live?	eat simple food of a strictly vegetarian nature
+Why does Sankaran Nair think the Gandhi movement will collapse?	will no doubt collapse by internal disruption
